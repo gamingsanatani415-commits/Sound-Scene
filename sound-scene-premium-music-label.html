@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUND & SCENE | Premium Underground Hip-Hop Label</title>
+    <meta name="description" content="Independent artists. Real stories. One sound. Discover premium underground hip-hop talent.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'glow': 'rgba(255, 255, 255, 0.1)',
+                        'glass': 'rgba(0, 0, 0, 0.7)',
+                        'glass-light': 'rgba(255, 255, 255, 0.05)'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'slide-in': 'slide-in 0.5s ease-out'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(255, 255, 255, 0.1)' },
+                            '50%': { boxShadow: '0 0 40px rgba(255, 255, 255, 0.2)' }
+                        },
+                        'slide-in': {
+                            '0%': { transform: 'translateY(-10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+        .waveform-bg {
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(20,20,20,0.9) 100%);
+            position: relative;
+        }
+        .waveform-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" opacity="0.03"><path d="M0,300 Q300,250 600,300 T1200,300" stroke="white" fill="none" stroke-width="3"/><path d="M0,350 Q300,400 600,350 T1200,350" stroke="white" fill="none" stroke-width="3"/></svg>');
+            background-size: cover;
+            animation: waveform-move 20s linear infinite;
+        }
+        @keyframes waveform-move {
+            0% { background-position: 0 0; }
+            100% { background-position: 1200px 0; }
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .glass-card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: slide-in 0.3s ease-out;
+        }
+        .admin-panel {
+            background: rgba(20, 20, 20, 0.95);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: border-color 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+            color: #000;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <header class="fixed w-full z-50 glass-card py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold tracking-tighter">SOUND & SCENE</a>
+            <div class="flex items-center gap-4">
+                <button id="admin-toggle" class="text-xl hover:opacity-80 transition-opacity">🎁</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="content-area">
+        <!-- Home Page -->
+        <section id="home-page" class="min-h-screen waveform-bg pt-24 pb-16">
+            <div class="container mx-auto px-4">
+                <!-- Hero Section -->
+                <div class="text-center mb-16">
+                    <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-6">SOUND & SCENE</h1>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-12">Independent artists. Real stories. One sound.</p>
+                    
+                    <!-- Animated Particles -->
+                    <div id="particles-container" class="absolute top-0 left-0 w-full h-full pointer-events-none"></div>
+                </div>
+
+                <!-- Artists Grid -->
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold mb-8 text-center">OUR ARTISTS</h2>
+                    <div id="artists-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page Template (hidden) -->
+        <section id="profile-page" class="hidden min-h-screen bg-black pt-24 pb-16">
+            <div class="container mx-auto px-4">
+                <!-- Banner -->
+                <div id="profile-banner" class="h-64 md:h-96 rounded-2xl overflow-hidden mb-8 relative">
+                    <img id="banner-image" src="" alt="Artist banner" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                </div>
+
+                <!-- Profile Header -->
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-6 mb-12">
+                    <img id="profile-image" src="" alt="Artist profile" class="w-32 h-32 md:w-48 md:h-48 rounded-full border-4 border-white object-cover">
+                    <div class="flex-1">
+                        <h2 id="artist-name" class="text-4xl md:text-5xl font-bold mb-4"></h2>
+                        <p id="artist-bio" class="text-gray-300 mb-6 max-w-2xl"></p>
+                        <div class="flex gap-4">
+                            <a id="instagram-btn" href="#" target="_blank" class="btn-secondary px-6 py-3 rounded-full flex items-center gap-2">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                            <a id="youtube-btn" href="#" target="_blank" class="btn-secondary px-6 py-3 rounded-full flex items-center gap-2">
+                                <i class="fab fa-youtube"></i> YouTube
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Songs Section -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8">DISCOGRAPHY</h3>
+                    <div id="songs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- Back Button -->
+                <div class="mt-12 text-center">
+                    <button id="back-to-home" class="btn-secondary px-8 py-3 rounded-full">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Artists
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-6 text-center">ENTER COUPON CODE</h3>
+            <div class="space-y-4">
+                <input type="text" id="coupon-input" placeholder="Enter coupon code" class="w-full form-input px-4 py-3 rounded-lg">
+                <button id="submit-coupon" class="w-full btn-primary py-3 rounded-lg font-semibold">SUBMIT</button>
+                <div id="coupon-result" class="text-center text-sm mt-2"></div>
+            </div>
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (hidden) -->
+    <div id="admin-dashboard" class="hidden fixed inset-0 z-50 bg-black">
+        <div class="flex h-full">
+            <!-- Sidebar -->
+            <div class="admin-panel w-64 p-6">
+                <h2 class="text-2xl font-bold mb-8">ADMIN DASHBOARD</h2>
+                <nav class="space-y-4">
+                    <button data-section="home-admin" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 transition-colors">
+                        <i class="fas fa-home mr-3"></i> HOME
+                    </button>
+                    <button data-section="artists-admin" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 transition-colors">
+                        <i class="fas fa-users mr-3"></i> ARTISTS
+                    </button>
+                    <button id="exit-admin" class="w-full text-left px-4 py-3 rounded-lg hover:bg-red-500/20 text-red-400 transition-colors mt-8">
+                        <i class="fas fa-sign-out-alt mr-3"></i> EXIT ADMIN
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Main Panel -->
+            <div class="flex-1 p-8 overflow-y-auto">
+                <!-- Home Admin Section -->
+                <div id="home-admin" class="admin-section">
+                    <h3 class="text-3xl font-bold mb-8">HOME PAGE EDITOR</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Main Heading</label>
+                            <input type="text" value="SOUND & SCENE" class="form-input w-full md:w-1/2 px-4 py-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Subtitle</label>
+                            <input type="text" value="Independent artists. Real stories. One sound." class="form-input w-full md:w-1/2 px-4 py-3 rounded-lg">
+                        </div>
+                        <button class="btn-primary px-6 py-3 rounded-lg">Save Changes</button>
+                    </div>
+                </div>
+
+                <!-- Artists Admin Section -->
+                <div id="artists-admin" class="admin-section hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="text-3xl font-bold">ARTISTS MANAGEMENT</h3>
+                        <button id="add-artist-btn" class="btn-primary px-6 py-3 rounded-lg">
+                            <i class="fas fa-plus mr-2"></i> ADD ARTIST
+                        </button>
+                    </div>
+
+                    <!-- Add Artist Form -->
+                    <div id="add-artist-form" class="hidden glass-card p-6 rounded-xl mb-8">
+                        <h4 class="text-xl font-bold mb-6">ADD NEW ARTIST</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Artist Name</label>
+                                <input type="text" id="artist-name-input" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Artist Bio</label>
+                                <textarea id="artist-bio-input" rows="3" class="form-input w-full px-4 py-3 rounded-lg"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">YouTube Link</label>
+                                <input type="url" id="youtube-link-input" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Spotify Link</label>
+                                <input type="url" id="spotify-link-input" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Instagram Link</label>
+                                <input type="url" id="instagram-link-input" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Upload Artist Photo</label>
+                                <input type="file" id="artist-photo-input" accept="image/*" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Upload Banner Image</label>
+                                <input type="file" id="banner-image-input" accept="image/*" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <button id="save-artist-btn" class="btn-primary px-6 py-3 rounded-lg">SAVE ARTIST</button>
+                            <button id="cancel-artist-btn" class="btn-secondary px-6 py-3 rounded-lg">CANCEL</button>
+                        </div>
+                    </div>
+
+                    <!-- Artists List -->
+                    <div id="artists-list-admin" class="space-y-4"></div>
+
+                    <!-- Add Song Form -->
+                    <div id="add-song-form" class="hidden glass-card p-6 rounded-xl mt-8">
+                        <h4 class="text-xl font-bold mb-6">ADD SONG TO ARTIST</h4>
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Select Artist</label>
+                                <select id="artist-select" class="form-input w-full px-4 py-3 rounded-lg"></select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Song Name</label>
+                                <input type="text" id="song-name-input" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Spotify Link</label>
+                                <input type="url" id="song-spotify-input" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Upload Song Cover Art</label>
+                                <input type="file" id="song-cover-input" accept="image/*" class="form-input w-full px-4 py-3 rounded-lg">
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <button id="save-song-btn" class="btn-primary px-6 py-3 rounded-lg">SAVE SONG</button>
+                            <button id="cancel-song-btn" class="btn-secondary px-6 py-3 rounded-lg">CANCEL</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Layer
+        let artists = [
+            {
+                id: 1,
+                name: "UI",
+                bio: "Atmospheric beats meet raw lyricism. UI crafts immersive soundscapes that transport listeners to midnight cityscapes.",
+                instagram: "https://instagram.com/ui",
+                youtube: "https://youtube.com/c/ui",
+                profilePhoto: "https://picsum.photos/400?random=101",
+                bannerImage: "https://picsum.photos/1200/400?random=201",
+                songs: [
+                    {
+                        id: 1,
+                        name: "Midnight Ride",
+                        spotifyLink: "https://open.spotify.com/track/sample1",
+                        coverArt: "https://picsum.photos/300?random=301"
+                    },
+                    {
+                        id: 2,
+                        name: "Neon Dreams",
+                        spotifyLink: "https://open.spotify.com/track/sample2",
+                        coverArt: "https://picsum.photos/300?random=302"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                name: "Aditya",
+                bio: "Blending traditional instrumentation with modern hip-hop production. Storytelling through sound.",
+                instagram: "https://instagram.com/aditya",
+                youtube: "https://youtube.com/c/aditya",
+                profilePhoto: "https://picsum.photos/400?random=102",
+                bannerImage: "https://picsum.photos/1200/400?random=202",
+                songs: [
+                    {
+                        id: 3,
+                        name: "Echo Chamber",
+                        spotifyLink: "https://open.spotify.com/track/sample3",
+                        coverArt: "https://picsum.photos/300?random=303"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                name: "LYRICAL",
+                bio: "Wordplay wizardry over minimalist production. Every bar hits with precision and purpose.",
+                instagram: "https://instagram.com/lyrical",
+                youtube: "https://youtube.com/c/lyrical",
+                profilePhoto: "https://picsum.photos/400?random=103",
+                bannerImage: "https://picsum.photos/1200/400?random=203",
+                songs: [
+                    {
+                        id: 4,
+                        name: "Ink & Paper",
+                        spotifyLink: "https://open.spotify.com/track/sample4",
+                        coverArt: "https://picsum.photos/300?random=304"
+                    },
+                    {
+                        id: 5,
+                        name: "Rhyme Scheme",
+                        spotifyLink: "https://open.spotify.com/track/sample5",
+                        coverArt: "https://picsum.photos/300?random=305"
+                    }
+                ]
+            }
+        ];
+
+        // State Management
+        let currentPage = 'home';
+        let currentArtistId = null;
+        let adminActive = false;
+        let addingArtist = false;
+        let addingSong = false;
+
+        // DOM Elements
+        const homePage = document.getElementById('home-page');
+        const profilePage = document.getElementById('profile-page');
+        const contentArea = document.getElementById('content-area');
+        const artistsGrid = document.getElementById('artists-grid');
+        const songsGrid = document.getElementById('songs-grid');
+        const adminModal = document.getElementById('admin-modal');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const couponInput = document.getElementById('coupon-input');
+        const submitCoupon = document.getElementById('submit-coupon');
+        const closeModal = document.getElementById('close-modal');
+        const adminToggle = document.getElementById('admin-toggle');
+        const exitAdmin = document.getElementById('exit-admin');
+        const addArtistBtn = document.getElementById('add-artist-btn');
+        const addArtistForm = document.getElementById('add-artist-form');
+        const saveArtistBtn = document.getElementById('save-artist-btn');
+        const cancelArtistBtn = document.getElementById('cancel-artist-btn');
+        const artistsListAdmin = document.getElementById('artists-list-admin');
+        const addSongForm = document.getElementById('add-song-form');
+        const artistSelect = document.getElementById('artist-select');
+        const saveSongBtn = document.getElementById('save-song-btn');
+        const cancelSongBtn = document.getElementById('cancel-song-btn');
+        const backToHome = document.getElementById('back-to-home');
+
+        // Reusable Render Functions
+        function renderArtistCard(artist) {
+            return `
+                <div class="glass-card rounded-2xl p-6 cursor-pointer artist-card" data-id="${artist.id}">
+                    <div class="aspect-square mb-6 overflow-hidden rounded-xl">
+                        <img src="${artist.profilePhoto}" alt="${artist.name}" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">${artist.name}</h3>
+                    <p class="text-gray-400 text-sm line-clamp-2">${artist.bio}</p>
+                </div>
+            `;
+        }
+
+        function renderArtistProfile(artist) {
+            document.getElementById('profile-image').src = artist.profilePhoto;
+            document.getElementById('profile-image').alt = artist.name;
+            document.getElementById('banner-image').src = artist.bannerImage;
+            document.getElementById('artist-name').textContent = artist.name;
+            document.getElementById('artist-bio').textContent = artist.bio;
+            document.getElementById('instagram-btn').href = artist.instagram;
+            document.getElementById('youtube-btn').href = artist.youtube;
+        }
+
+        function renderSongCard(song) {
+            return `
+                <div class="glass-card rounded-xl p-4">
+                    <div class="aspect-square mb-4 overflow-hidden rounded-lg">
+                        <img src="${song.coverArt}" alt="${song.name}" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold mb-2">${song.name}</h4>
+                    <a href="${song.spotifyLink}" target="_blank" class="btn-secondary w-full py-2 rounded-lg flex items-center justify-center gap-2">
+                        <i class="fab fa-spotify"></i> Listen on Spotify
+                    </a>
+                </div>
+            `;
+        }
+
+        function renderArtistAdminCard(artist) {
+            return `
+                <div class="glass-card rounded-xl p-4 mb-4" data-id="${artist.id}">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <img src="${artist.profilePhoto}" alt="${artist.name}" class="w-16 h-16 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-bold text-lg">${artist.name}</h4>
+                                <p class="text-gray-400 text-sm">${artist.songs.length} songs</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="edit-artist-btn btn-secondary px-4 py-2 rounded-lg text-sm" data-id="${artist.id}">
+                                <i class="fas fa-edit mr-1"></i> Edit
+                            </button>
+                            <button class="delete-artist-btn btn-secondary px-4 py-2 rounded-lg text-sm bg-red-500/20 hover:bg-red-500/30" data-id="${artist.id}">
+                                <i class="fas fa-trash mr-1"></i> Delete
+                            </button>
+                            <button class="add-song-to-artist-btn btn-secondary px-4 py-2 rounded-lg text-sm" data-id="${artist.id}">
+                                <i class="fas fa-plus mr-1"></i> Add Song
+                            </button>
+                        </div>
+                    </div>
+                    ${artist.songs.length > 0 ? `
+                        <div class="mt-4 pt-4 border-t border-white/10">
+                            <h5 class="font-medium mb-2">Songs:</h5>
+                            <div class="space-y-2">
+                                ${artist.songs.map(song => `
+                                    <div class="flex items-center justify-between bg-white/5 rounded-lg p-2">
+                                        <span class="text-sm">${song.name}</span>
+                                        <button class="delete-song-btn text-red-400 hover:text-red-300 text-sm" data-artist-id="${artist.id}" data-song-id="${song.id}">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Initial Render
+        function renderHomePage() {
+            artistsGrid.innerHTML = artists.map(artist => renderArtistCard(artist)).join('');
+            currentPage = 'home';
+            homePage.classList.remove('hidden');
+            profilePage.classList.add('hidden');
+        }
+
+        function renderProfilePage(artistId) {
+            const artist = artists.find(a => a.id === artistId);
+            if (!artist) return;
+            
+            renderArtistProfile(artist);
+            songsGrid.innerHTML = artist.songs.map(song => renderSongCard(song)).join('');
+            
+            currentPage = 'profile';
+            currentArtistId = artistId;
+            homePage.classList.add('hidden');
+            profilePage.classList.remove('hidden');
+        }
+
+        function renderAdminArtistsList() {
+            artistsListAdmin.innerHTML = artists.map(artist => renderArtistAdminCard(artist)).join('');
+            artistSelect.innerHTML = artists.map(artist => `<option value="${artist.id}">${artist.name}</option>`).join('');
+        }
+
+        // Event Handlers
+        function setupEventDelegation() {
+            // Artist card clicks
+            artistsGrid.addEventListener('click', (e) => {
+                const artistCard = e.target.closest('.artist-card');
+                if (artistCard) {
+                    const artistId = parseInt(artistCard.dataset.id);
+                    renderProfilePage(artistId);
+                }
+            });
+
+            // Back to home
+            backToHome.addEventListener('click', renderHomePage);
+
+            // Admin toggle
+            adminToggle.addEventListener('click', () => {
+                adminModal.style.display = 'flex';
+            });
+
+            // Close modal
+            closeModal.addEventListener('click', () => {
+                adminModal.style.display = 'none';
+                couponInput.value = '';
+                document.getElementById('coupon-result').textContent = '';
+            });
+
+            // Submit coupon
+            submitCoupon.addEventListener('click', () => {
+                const code = couponInput.value.trim();
+                if (code === 'ADMINS&SPRO') {
+                    adminModal.style.display = 'none';
+                    adminDashboard.classList.remove('hidden');
+                    adminActive = true;
+                    renderAdminArtistsList();
+                } else {
+                    document.getElementById('coupon-result').textContent = 'INVALID CODE';
+                    document.getElementById('coupon-result').style.color = '#ef4444';
+                }
+            });
+
+            // Exit admin
+            exitAdmin.addEventListener('click', () => {
+                adminDashboard.classList.add('hidden');
+                adminActive = false;
+            });
+
+            // Admin section navigation
+            document.querySelectorAll('[data-section]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.admin-section').forEach(section => {
+                        section.classList.add('hidden');
+                    });
+                    document.getElementById(btn.dataset.section).classList.remove('hidden');
+                    
+                    document.querySelectorAll('[data-section]').forEach(b => {
+                        b.classList.remove('bg-white/10');
+                    });
+                    btn.classList.add('bg-white/10');
+                });
+            });
+
+            // Add artist form
+            addArtistBtn.addEventListener('click', () => {
+                addArtistForm.classList.toggle('hidden');
+                addingArtist = !addingArtist;
+            });
+
+            cancelArtistBtn.addEventListener('click', () => {
+                addArtistForm.classList.add('hidden');
+                addingArtist = false;
+            });
+
+            saveArtistBtn.addEventListener('click', () => {
+                const name = document.getElementById('artist-name-input').value.trim();
+                const bio = document.getElementById('artist-bio-input').value.trim();
+                const youtube = document.getElementById('youtube-link-input').value.trim();
+                const spotify = document.getElementById('spotify-link-input').value.trim();
+                const instagram = document.getElementById('instagram-link-input').value.trim();
+                
+                if (!name || !bio) {
+                    alert('Please fill in required fields');
+                    return;
+                }
+
+                const newArtist = {
+                    id: artists.length + 1,
+                    name,
+                    bio,
+                    youtube: youtube || '#',
+                    spotify: spotify || '#',
+                    instagram: instagram || '#',
+                    profilePhoto: 'https://picsum.photos/400?random=' + (100 + artists.length + 1),
+                    bannerImage: 'https://picsum.photos/1200/400?random=' + (200 + artists.length + 1),
+                    songs: []
+                };
+
+                artists.push(newArtist);
+                renderHomePage();
+                renderAdminArtistsList();
+                
+                // Reset form
+                document.getElementById('artist-name-input').value = '';
+                document.getElementById('artist-bio-input').value = '';
+                document.getElementById('youtube-link-input').value = '';
+                document.getElementById('spotify-link-input').value = '';
+                document.getElementById('instagram-link-input').value = '';
+                
+                addArtistForm.classList.add('hidden');
+                addingArtist = false;
+            });
+
+            // Add song to artist
+            artistsListAdmin.addEventListener('click', (e) => {
+                if (e.target.closest('.add-song-to-artist-btn')) {
+                    const artistId = parseInt(e.target.closest('.add-song-to-artist-btn').dataset.id);
+                    artistSelect.value = artistId;
+                    addSongForm.classList.remove('hidden');
+                    addingSong = true;
+                }
+                
+                if (e.target.closest('.delete-artist-btn')) {
+                    const artistId = parseInt(e.target.closest('.delete-artist-btn').dataset.id);
+                    if (confirm('Delete this artist and all their songs?')) {
+                        artists = artists.filter(a => a.id !== artistId);
+                        renderHomePage();
+                        renderAdminArtistsList();
+                    }
+                }
+                
+                if (e.target.closest('.delete-song-btn')) {
+                    const btn = e.target.closest('.delete-song-btn');
+                    const artistId = parseInt(btn.dataset.artistId);
+                    const songId = parseInt(btn.dataset.songId);
+                    
+                    const artistIndex = artists.findIndex(a => a.id === artistId);
+                    if (artistIndex !== -1) {
+                        artists[artistIndex].songs = artists[artistIndex].songs.filter(s => s.id !== songId);
+                        renderAdminArtistsList();
+                        if (currentPage === 'profile' && currentArtistId === artistId) {
+                            renderProfilePage(artistId);
+                        }
+                    }
+                }
+            });
+
+            cancelSongBtn.addEventListener('click', () => {
+                addSongForm.classList.add('hidden');
+                addingSong = false;
+            });
+
+            saveSongBtn.addEventListener('click', () => {
+                const artistId = parseInt(artistSelect.value);
+                const songName = document.getElementById('song-name-input').value.trim();
+                const spotifyLink = document.getElementById('song-spotify-input').value.trim();
+                
+                if (!songName || !spotifyLink) {
+                    alert('Please fill in song name and Spotify link');
+                    return;
+                }
+
+                const artistIndex = artists.findIndex(a => a.id === artistId);
+                if (artistIndex === -1) return;
+
+                const newSong = {
+                    id: artists[artistIndex].songs.length + 1,
+                    name: songName,
+                    spotifyLink: spotifyLink || '#',
+                    coverArt: 'https://picsum.photos/300?random=' + (300 + artists[artistIndex].songs.length + 1)
+                };
+
+                artists[artistIndex].songs.push(newSong);
+                renderAdminArtistsList();
+                
+                // Reset form
+                document.getElementById('song-name-input').value = '';
+                document.getElementById('song-spotify-input').value = '';
+                
+                addSongForm.classList.add('hidden');
+                addingSong = false;
+                
+                // Update profile if viewing this artist
+                if (currentPage === 'profile' && currentArtistId === artistId) {
+                    renderProfilePage(artistId);
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (adminActive) {
+                        adminDashboard.classList.add('hidden');
+                        adminActive = false;
+                    }
+                    if (addingArtist) {
+                        addArtistForm.classList.add('hidden');
+                        addingArtist = false;
+                    }
+                    if (addingSong) {
+                        addSongForm.classList.add('hidden');
+                        addingSong = false;
+                    }
+                }
+            });
+        }
+
+        // Create animated particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        function init() {
+            renderHomePage();
+            setupEventDelegation();
+            createParticles();
+            
+            // Activate first admin section
+            document.querySelector('[data-section="home-admin"]').click();
+        }
+
+        // Run initialization
+        init();
+    </script>
+</body>
+</html>
